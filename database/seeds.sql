@@ -1,0 +1,220 @@
+-- ============================================================================
+-- Festora Campus Event Portal — Demo Seed Data (festora_db)
+-- Run after triggers.sql on your SECOND, SEPARATE Supabase project.
+-- Idempotent-safe via fixed UUIDs and ON CONFLICT DO NOTHING.
+-- Demo password for all accounts is documented in README.md and FESTORA_MASTER.md.
+-- ============================================================================
+
+-- 1. MEMBERS (12: 1 admin, 2 crew, 9 guests)
+INSERT INTO members (id, display_name, email, phone, pass_hash, college, stream, study_year, role, marketing_opt_in, is_active) VALUES
+('11111111-1111-4111-8111-111111111101', 'Dev Mehta',    'admin@festora.local',  '9826011101', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'CSE',    4, 'admin', TRUE,  TRUE),
+('11111111-1111-4111-8111-111111111102', 'Ananya Rao',   'crew1@festora.local',  '9826011102', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'ECE',    3, 'crew',  FALSE, TRUE),
+('11111111-1111-4111-8111-111111111103', 'Arjun Kapoor', 'crew2@festora.local',  '9826011103', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'ME',     4, 'crew',  FALSE, TRUE),
+('11111111-1111-4111-8111-111111111104', 'Kabir Singh',  'guest1@festora.local', '9826011104', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'CSE',    2, 'guest', TRUE,  TRUE),
+('11111111-1111-4111-8111-111111111105', 'Meera Nair',   'guest2@festora.local', '9826011105', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'Design', 3, 'guest', TRUE,  TRUE),
+('11111111-1111-4111-8111-111111111106', 'Rohit Sharma', 'guest3@festora.local', '9826011106', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'ECE',    1, 'guest', FALSE, TRUE),
+('11111111-1111-4111-8111-111111111107', 'Sana Khan',    'guest4@festora.local', '9826011107', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'CSE',    4, 'guest', TRUE,  TRUE),
+('11111111-1111-4111-8111-111111111108', 'Vikram Reddy', 'guest5@festora.local', '9826011108', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'ME',     2, 'guest', FALSE, TRUE),
+('11111111-1111-4111-8111-111111111109', 'Tanvi Patel',  'guest6@festora.local', '9826011109', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'CE',     3, 'guest', TRUE,  TRUE),
+('11111111-1111-4111-8111-111111111110', 'Aman Gupta',   'guest7@festora.local', '9826011110', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'CSE',    1, 'guest', FALSE, TRUE),
+('11111111-1111-4111-8111-111111111111', 'Riya Verma',   'guest8@festora.local', '9826011111', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'Design', 2, 'guest', TRUE,  TRUE),
+('11111111-1111-4111-8111-111111111112', 'Karan Joshi',  'guest9@festora.local', '9826011112', '$2a$10$csbxoGP5UJUg767xaiJZaeSJek6MVsfXei9SrRLK18ztUHNAe0PTm', 'Acropolis Institute of Technology & Research', 'ECE',    4, 'guest', FALSE, TRUE)
+ON CONFLICT (email) DO NOTHING;
+
+-- 2. ORGANIZERS (1)
+INSERT INTO organizers (id, owner_id, org_name, slug, bio, logo_url) VALUES
+('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', '11111111-1111-4111-8111-111111111101', 'Festora Campus Crew', 'festora-campus', 'Official student festival collective curating concerts, hackathons, workshops, and cultural nights across campus.', 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80')
+ON CONFLICT (slug) DO NOTHING;
+
+-- 3. VENUES (4)
+INSERT INTO venues (id, venue_name, address, city, capacity, is_online, meeting_link, created_by) VALUES
+('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01', 'Main Auditorium',   'Academic Block A, Campus Road', 'Indore', 800,  FALSE, NULL, '11111111-1111-4111-8111-111111111101'),
+('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02', 'Open Amphitheatre', 'Central Lawn, North Wing',      'Indore', 1200, FALSE, NULL, '11111111-1111-4111-8111-111111111101'),
+('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb03', 'Seminar Hall B',    'Innovation Block, 2nd Floor',   'Indore', 150,  FALSE, NULL, '11111111-1111-4111-8111-111111111101'),
+('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb04', 'Online Stage',      NULL,                            'Online', 500,  TRUE,  'https://meet.festora.local/ai-career-stage', '11111111-1111-4111-8111-111111111101')
+ON CONFLICT (id) DO NOTHING;
+
+-- 4. TAGS (6)
+INSERT INTO tags (id, tag_name, tag_note, tag_colour) VALUES
+('22222222-2222-4222-8222-222222222201', 'Concert',   'Live DJs, indie bands, and amphitheatre music nights',   '#FFB020'),
+('22222222-2222-4222-8222-222222222202', 'Workshop',  'Hands-on design, hardware, and studio sessions',        '#2DD4BF'),
+('22222222-2222-4222-8222-222222222203', 'Hackathon', '24-hour product builds and code sprints',               '#38BDF8'),
+('22222222-2222-4222-8222-222222222204', 'Cultural',  'Dance battles, classical evenings, and theatre',        '#FF5A5F'),
+('22222222-2222-4222-8222-222222222205', 'Sports',    'Floodlit tournaments, finals, and campus runs',         '#34D399'),
+('22222222-2222-4222-8222-222222222206', 'Seminar',   'Alumni keynotes, AI career talks, and founder panels',  '#A78BFA')
+ON CONFLICT (tag_name) DO NOTHING;
+
+-- 5. SHOWS (10 across all statuses; relative intervals so seeds never expire)
+INSERT INTO shows (id, headline, details, tag_id, organizer_id, venue_id, place, seat_limit, booking_cutoff, ticket_price, poster_url, lineup, schedule_note, show_status, is_recurring, made_by, is_featured) VALUES
+('33333333-3333-4333-8333-333333333301', 'Neon Nights Live', 'Flagship campus electronic and indie concert featuring tiered Early Bird, Regular, VIP, and secret backstage passes.', '22222222-2222-4222-8222-222222222201', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02', 'Open Amphitheatre', 400, NOW() + INTERVAL '14 days', 299.00, 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=80', 'DJ Kairo, The Midnight Echoes, Astra Live', '18:30 Gates Open | 19:30 Opener | 21:00 Headliner', 'booking_open', FALSE, '11111111-1111-4111-8111-111111111101', TRUE),
+('33333333-3333-4333-8333-333333333302', 'HackFest 2026', '24-hour multi-day campus hackathon with hardware kits, mentor clinics, and demo finals.', '22222222-2222-4222-8222-222222222203', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01', 'Main Auditorium', 200, NOW() + INTERVAL '20 days', 199.00, 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80', 'Jury: Tech Alumni Panel, Cloud Mentors', 'Day 1 Kickoff 09:00 | Day 2 Demo Finals 15:00', 'booking_open', TRUE, '11111111-1111-4111-8111-111111111101', TRUE),
+('33333333-3333-4333-8333-333333333303', 'Design Sprint Workshop', 'Hands-on UI systems and rapid prototyping bootcamp with Figma and interactive critique.', '22222222-2222-4222-8222-222222222202', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb03', 'Seminar Hall B', 120, NOW() + INTERVAL '25 days', 0.00, 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80', 'Meera & Studio Leads', '10:00 Intro | 11:30 Sprint | 15:00 Critique', 'booking_open', FALSE, '11111111-1111-4111-8111-111111111101', FALSE),
+('33333333-3333-4333-8333-333333333304', 'Classical Evening', 'An acoustic evening of Hindustani classical fusion, sitar, and vocal recitals.', '22222222-2222-4222-8222-222222222204', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01', 'Main Auditorium', 300, NOW() + INTERVAL '30 days', 149.00, 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80', 'Pt. Raghav Ensemble, Campus Choir', '18:00 Seating | 18:30 Recital', 'live', FALSE, '11111111-1111-4111-8111-111111111101', FALSE),
+('33333333-3333-4333-8333-333333333305', 'AI Career Seminar', 'Live online masterclass with industry ML engineers on portfolios, internships, and system design.', '22222222-2222-4222-8222-222222222206', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb04', 'Online Stage', 500, NOW() + INTERVAL '18 days', 0.00, 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80', 'Rohan Kulkarni (Staff ML), Priya Nair', '17:00 Keynote | 18:00 Live Q&A', 'live', FALSE, '11111111-1111-4111-8111-111111111101', FALSE),
+('33333333-3333-4333-8333-333333333306', 'Inter-College Cricket Final', 'Floodlit T20 championship final with supporter stands and live commentary.', '22222222-2222-4222-8222-222222222205', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02', 'Open Amphitheatre', 6, NOW() + INTERVAL '10 days', 99.00, 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80', 'AITR XI vs IET XI', '18:00 Toss | 18:30 First Ball', 'booking_closed', FALSE, '11111111-1111-4111-8111-111111111101', FALSE),
+('33333333-3333-4333-8333-333333333307', 'Street Dance Cypher', 'Live 1v1 and crew street battle happening right now at the Central Lawn.', '22222222-2222-4222-8222-222222222204', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02', 'Open Amphitheatre', 250, NOW() - INTERVAL '1 day', 99.00, 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=900&q=80', 'MC Blaze, B-Boy Crew', '16:00 Qualifiers | 19:00 Finals', 'happening', FALSE, '11111111-1111-4111-8111-111111111101', FALSE),
+('33333333-3333-4333-8333-333333333308', 'Canvas & Clay Jam', 'Completed sunset art & pottery jam with acoustic lo-fi sets and donation-supported supplies.', '22222222-2222-4222-8222-222222222202', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb03', 'Seminar Hall B', 80, NOW() - INTERVAL '10 days', 0.00, 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80', 'Fine Arts Collective', '15:30 Studio | 18:30 Showcase', 'wrapped', FALSE, '11111111-1111-4111-8111-111111111101', FALSE),
+('33333333-3333-4333-8333-333333333309', 'Robotics Arena Draft', 'Draft combat-bot tournament awaiting safety cage inspection.', '22222222-2222-4222-8222-222222222203', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01', 'Main Auditorium', 180, NOW() + INTERVAL '40 days', 149.00, 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80', 'Mech Robotics Club', '10:00 Weigh-in | 12:00 Bouts', 'idea', FALSE, '11111111-1111-4111-8111-111111111101', FALSE),
+('33333333-3333-4333-8333-333333333310', 'Midnight 5K Run', 'Called off due to campus track resurfacing.', '22222222-2222-4222-8222-222222222205', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02', 'Open Amphitheatre', 250, NOW() + INTERVAL '35 days', 50.00, 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80', 'Athletics Squad', '21:00 Warmup | 21:30 Flag-off', 'called_off', FALSE, '11111111-1111-4111-8111-111111111101', FALSE)
+ON CONFLICT (id) DO NOTHING;
+
+-- 6. SHOW_DATES (11 rows; Show 2 HackFest has 2 dates to demo multi-date)
+INSERT INTO show_dates (id, show_id, show_day, gates_open, gates_close, date_capacity) VALUES
+('34444444-4444-4444-8444-444444444401', '33333333-3333-4333-8333-333333333301', (CURRENT_DATE + 15), '18:30', '23:00', 400),
+('34444444-4444-4444-8444-444444444402', '33333333-3333-4333-8333-333333333302', (CURRENT_DATE + 21), '09:00', '21:00', 200),
+('34444444-4444-4444-8444-444444444403', '33333333-3333-4333-8333-333333333302', (CURRENT_DATE + 22), '09:00', '18:00', 200),
+('34444444-4444-4444-8444-444444444404', '33333333-3333-4333-8333-333333333303', (CURRENT_DATE + 26), '10:00', '16:30', 120),
+('34444444-4444-4444-8444-444444444405', '33333333-3333-4333-8333-333333333304', (CURRENT_DATE + 31), '18:00', '21:30', 300),
+('34444444-4444-4444-8444-444444444406', '33333333-3333-4333-8333-333333333305', (CURRENT_DATE + 19), '17:00', '19:00', 500),
+('34444444-4444-4444-8444-444444444407', '33333333-3333-4333-8333-333333333306', (CURRENT_DATE + 11), '18:00', '22:00', 6),
+('34444444-4444-4444-8444-444444444408', '33333333-3333-4333-8333-333333333307', CURRENT_DATE,        '16:00', '21:00', 250),
+('34444444-4444-4444-8444-444444444409', '33333333-3333-4333-8333-333333333308', (CURRENT_DATE - 9),  '15:30', '19:30', 80),
+('34444444-4444-4444-8444-444444444410', '33333333-3333-4333-8333-333333333309', (CURRENT_DATE + 41), '10:00', '18:00', 180),
+('34444444-4444-4444-8444-444444444411', '33333333-3333-4333-8333-333333333310', (CURRENT_DATE + 36), '21:00', '23:30', 250)
+ON CONFLICT DO NOTHING;
+
+-- 7. SHOW_CREW (crew1 -> Shows 1,3,7; crew2 -> Shows 2,6,8)
+INSERT INTO show_crew (show_id, crew_id, picked_by) VALUES
+('33333333-3333-4333-8333-333333333301', '11111111-1111-4111-8111-111111111102', '11111111-1111-4111-8111-111111111101'),
+('33333333-3333-4333-8333-333333333303', '11111111-1111-4111-8111-111111111102', '11111111-1111-4111-8111-111111111101'),
+('33333333-3333-4333-8333-333333333307', '11111111-1111-4111-8111-111111111102', '11111111-1111-4111-8111-111111111101'),
+('33333333-3333-4333-8333-333333333302', '11111111-1111-4111-8111-111111111103', '11111111-1111-4111-8111-111111111101'),
+('33333333-3333-4333-8333-333333333306', '11111111-1111-4111-8111-111111111103', '11111111-1111-4111-8111-111111111101'),
+('33333333-3333-4333-8333-333333333308', '11111111-1111-4111-8111-111111111103', '11111111-1111-4111-8111-111111111101')
+ON CONFLICT (show_id, crew_id) DO NOTHING;
+
+-- 8. PROMO_CODES (4: FEST10, STUDENT50, VIPACCESS, EXPIRED1)
+INSERT INTO promo_codes (id, show_id, code, discount_kind, discount_value, usage_limit, times_used, expires_at, is_active) VALUES
+('55555555-5555-4555-8555-555555555501', NULL,                                   'FEST10',    'percent', 10.00, 100, 2, NOW() + INTERVAL '60 days', TRUE),
+('55555555-5555-4555-8555-555555555502', NULL,                                   'STUDENT50', 'flat',    50.00, 50,  1, NOW() + INTERVAL '60 days', TRUE),
+('55555555-5555-4555-8555-555555555503', '33333333-3333-4333-8333-333333333301', 'VIPACCESS', 'percent', 15.00, 25,  0, NOW() + INTERVAL '30 days', TRUE),
+('55555555-5555-4555-8555-555555555504', NULL,                                   'EXPIRED1',  'percent', 20.00, 10,  0, NOW() - INTERVAL '5 days',  TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+-- 9. TICKET_TYPES (14 across shows: free, paid, donation, tiered, hidden unlocked by VIPACCESS)
+INSERT INTO ticket_types (id, show_id, ticket_name, ticket_kind, price, min_donation, max_donation, quantity_limit, per_order_limit, is_hidden, unlock_promo_id, sort_order) VALUES
+('66666666-6666-4666-8666-666666666601', '33333333-3333-4333-8333-333333333301', 'Early Bird',       'tiered',   249.00, NULL, NULL, 100, 4, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666602', '33333333-3333-4333-8333-333333333301', 'Regular Pass',     'tiered',   349.00, NULL, NULL, 200, 6, FALSE, NULL, 2),
+('66666666-6666-4666-8666-666666666603', '33333333-3333-4333-8333-333333333301', 'VIP Lounge',       'tiered',   699.00, NULL, NULL, 50,  2, FALSE, NULL, 3),
+('66666666-6666-4666-8666-666666666604', '33333333-3333-4333-8333-333333333301', 'Backstage Secret', 'paid',     999.00, NULL, NULL, 20,  2, TRUE,  '55555555-5555-4555-8555-555555555503', 4),
+('66666666-6666-4666-8666-666666666605', '33333333-3333-4333-8333-333333333302', 'Builder Pass',     'paid',     199.00, NULL, NULL, 160, 4, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666606', '33333333-3333-4333-8333-333333333302', 'Mentor Support',   'donation', 100.00, 50.00, 1000.00, 40, 2, FALSE, NULL, 2),
+('66666666-6666-4666-8666-666666666607', '33333333-3333-4333-8333-333333333303', 'Workshop Entry',   'free',     0.00,   NULL, NULL, 120, 1, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666608', '33333333-3333-4333-8333-333333333304', 'Auditorium Seat',  'paid',     149.00, NULL, NULL, 300, 4, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666609', '33333333-3333-4333-8333-333333333305', 'Livestream Pass',  'free',     0.00,   NULL, NULL, 500, 1, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666610', '33333333-3333-4333-8333-333333333306', 'Pavilion Stand',   'paid',     99.00,  NULL, NULL, 6,   2, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666611', '33333333-3333-4333-8333-333333333307', 'Cypher Floor',     'paid',     99.00,  NULL, NULL, 250, 4, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666612', '33333333-3333-4333-8333-333333333308', 'Artist Jam Pass',  'free',     0.00,   NULL, NULL, 60,  2, FALSE, NULL, 1),
+('66666666-6666-4666-8666-666666666613', '33333333-3333-4333-8333-333333333308', 'Clay Donation',    'donation', 50.00,  20.00, 500.00, 20, 1, FALSE, NULL, 2),
+('66666666-6666-4666-8666-666666666614', '33333333-3333-4333-8333-333333333309', 'Robo Pit Pass',    'paid',     149.00, NULL, NULL, 180, 4, FALSE, NULL, 1)
+ON CONFLICT DO NOTHING;
+
+-- 10. ADDONS (6)
+INSERT INTO addons (id, show_id, addon_name, addon_price, stock_limit) VALUES
+('77777777-7777-4777-8777-777777777701', '33333333-3333-4333-8333-333333333301', 'Neon Glow T-Shirt',   299.00, 150),
+('77777777-7777-4777-8777-777777777702', '33333333-3333-4333-8333-333333333301', 'Food & Beverage Combo', 149.00, 300),
+('77777777-7777-4777-8777-777777777703', '33333333-3333-4333-8333-333333333302', 'Hardware Jumper Kit',  120.00, 80),
+('77777777-7777-4777-8777-777777777704', '33333333-3333-4333-8333-333333333302', 'Midnight Coffee Pass',  79.00, 200),
+('77777777-7777-4777-8777-777777777705', '33333333-3333-4333-8333-333333333303', 'Printed Workbook',      50.00, 100),
+('77777777-7777-4777-8777-777777777706', '33333333-3333-4333-8333-333333333306', 'Supporter Cap',        110.00, 40)
+ON CONFLICT DO NOTHING;
+
+-- 11. REGISTRATION_QUESTIONS (6 across 3 shows)
+INSERT INTO registration_questions (id, show_id, question_text, question_kind, choices, is_required, sort_order) VALUES
+('88888888-8888-4888-8888-888888888801', '33333333-3333-4333-8333-333333333301', 'T-Shirt size (if ordering merch)', 'single_choice', 'S,M,L,XL', FALSE, 1),
+('88888888-8888-4888-8888-888888888802', '33333333-3333-4333-8333-333333333301', 'Do you need late-night campus shuttle?', 'yes_no', NULL, TRUE, 2),
+('88888888-8888-4888-8888-888888888803', '33333333-3333-4333-8333-333333333302', 'Team Name or Solo', 'text', NULL, TRUE, 1),
+('88888888-8888-4888-8888-888888888804', '33333333-3333-4333-8333-333333333302', 'Preferred Track', 'single_choice', 'AI/ML,FinTech,Open Hardware,Web3', TRUE, 2),
+('88888888-8888-4888-8888-888888888805', '33333333-3333-4333-8333-333333333303', 'Do you bring your own laptop?', 'yes_no', NULL, TRUE, 1),
+('88888888-8888-4888-8888-888888888806', '33333333-3333-4333-8333-333333333303', 'Prior Figma experience', 'single_choice', 'Beginner,Intermediate,Pro', FALSE, 2)
+ON CONFLICT (id) DO NOTHING;
+
+-- 12. ORDERS + ORDER_ITEMS
+INSERT INTO orders (id, member_id, show_id, promo_id, subtotal, discount_amount, tax_amount, total_amount, pay_state, pay_method, marketing_opt_in, created_at) VALUES
+('99999999-9999-4999-8999-999999999901', '11111111-1111-4111-8111-111111111104', '33333333-3333-4333-8333-333333333301', '55555555-5555-4555-8555-555555555501', 548.00, 54.80, 0.00, 493.20, 'paid', 'offline', TRUE, NOW() - INTERVAL '5 days'),
+('99999999-9999-4999-8999-999999999902', '11111111-1111-4111-8111-111111111105', '33333333-3333-4333-8333-333333333301', NULL, 349.00, 0.00, 0.00, 349.00, 'pending', 'offline', TRUE, NOW() - INTERVAL '4 days'),
+('99999999-9999-4999-8999-999999999903', '11111111-1111-4111-8111-111111111106', '33333333-3333-4333-8333-333333333301', '55555555-5555-4555-8555-555555555502', 699.00, 50.00, 0.00, 649.00, 'paid', 'offline', FALSE, NOW() - INTERVAL '3 days'),
+('99999999-9999-4999-8999-999999999904', '11111111-1111-4111-8111-111111111107', '33333333-3333-4333-8333-333333333301', NULL, 249.00, 0.00, 0.00, 249.00, 'partially_refunded', 'offline', TRUE, NOW() - INTERVAL '2 days'),
+('99999999-9999-4999-8999-999999999905', '11111111-1111-4111-8111-111111111104', '33333333-3333-4333-8333-333333333302', NULL, 199.00, 0.00, 0.00, 199.00, 'paid', 'offline', TRUE, NOW() - INTERVAL '2 days'),
+('99999999-9999-4999-8999-999999999906', '11111111-1111-4111-8111-111111111105', '33333333-3333-4333-8333-333333333303', NULL, 0.00,   0.00, 0.00, 0.00,   'free', 'free',    TRUE, NOW() - INTERVAL '1 day')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO order_items (order_id, ticket_type_id, quantity, unit_price, line_total) VALUES
+('99999999-9999-4999-8999-999999999901', '66666666-6666-4666-8666-666666666601', 1, 249.00, 249.00),
+('99999999-9999-4999-8999-999999999902', '66666666-6666-4666-8666-666666666602', 1, 349.00, 349.00),
+('99999999-9999-4999-8999-999999999903', '66666666-6666-4666-8666-666666666603', 1, 699.00, 699.00),
+('99999999-9999-4999-8999-999999999904', '66666666-6666-4666-8666-666666666601', 1, 249.00, 249.00),
+('99999999-9999-4999-8999-999999999905', '66666666-6666-4666-8666-666666666605', 1, 199.00, 199.00),
+('99999999-9999-4999-8999-999999999906', '66666666-6666-4666-8666-666666666607', 1, 0.00,   0.00)
+ON CONFLICT DO NOTHING;
+
+-- 13. BOOKINGS (25 passes across shows 1-8; triggers auto-log & auto-alert)
+INSERT INTO bookings (id, member_id, show_id, show_date_id, order_id, ticket_type_id, booked_on, pass_code, booking_state, pay_state) VALUES
+-- Show 1: Neon Nights Live
+('44444444-4444-4444-8444-444444444401', '11111111-1111-4111-8111-111111111104', '33333333-3333-4333-8333-333333333301', '34444444-4444-4444-8444-444444444401', '99999999-9999-4999-8999-999999999901', '66666666-6666-4666-8666-666666666601', NOW() - INTERVAL '5 days', 'FST-4K7Q9X', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444402', '11111111-1111-4111-8111-111111111105', '33333333-3333-4333-8333-333333333301', '34444444-4444-4444-8444-444444444401', '99999999-9999-4999-8999-999999999902', '66666666-6666-4666-8666-666666666602', NOW() - INTERVAL '4 days', 'FST-NN1002', 'booked', 'pending'),
+('44444444-4444-4444-8444-444444444403', '11111111-1111-4111-8111-111111111106', '33333333-3333-4333-8333-333333333301', '34444444-4444-4444-8444-444444444401', '99999999-9999-4999-8999-999999999903', '66666666-6666-4666-8666-666666666603', NOW() - INTERVAL '3 days', 'FST-NN1003', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444404', '11111111-1111-4111-8111-111111111107', '33333333-3333-4333-8333-333333333301', '34444444-4444-4444-8444-444444444401', '99999999-9999-4999-8999-999999999904', '66666666-6666-4666-8666-666666666601', NOW() - INTERVAL '2 days', 'FST-NN1004', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444405', '11111111-1111-4111-8111-111111111108', '33333333-3333-4333-8333-333333333301', '34444444-4444-4444-8444-444444444401', NULL, '66666666-6666-4666-8666-666666666602', NOW() - INTERVAL '2 days', 'FST-NN1005', 'cancelled', 'refunded'),
+-- Show 2: HackFest 2026
+('44444444-4444-4444-8444-444444444406', '11111111-1111-4111-8111-111111111104', '33333333-3333-4333-8333-333333333302', '34444444-4444-4444-8444-444444444402', '99999999-9999-4999-8999-999999999905', '66666666-6666-4666-8666-666666666605', NOW() - INTERVAL '2 days', 'FST-HK2001', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444407', '11111111-1111-4111-8111-111111111109', '33333333-3333-4333-8333-333333333302', '34444444-4444-4444-8444-444444444402', NULL, '66666666-6666-4666-8666-666666666605', NOW() - INTERVAL '1 day',  'FST-HK2002', 'booked', 'pending'),
+('44444444-4444-4444-8444-444444444408', '11111111-1111-4111-8111-111111111110', '33333333-3333-4333-8333-333333333302', '34444444-4444-4444-8444-444444444403', NULL, '66666666-6666-4666-8666-666666666606', NOW() - INTERVAL '1 day',  'FST-HK2003', 'booked', 'paid'),
+-- Show 3: Design Sprint Workshop
+('44444444-4444-4444-8444-444444444409', '11111111-1111-4111-8111-111111111105', '33333333-3333-4333-8333-333333333303', '34444444-4444-4444-8444-444444444404', '99999999-9999-4999-8999-999999999906', '66666666-6666-4666-8666-666666666607', NOW() - INTERVAL '1 day',  'FST-DS3001', 'booked', 'free'),
+('44444444-4444-4444-8444-444444444410', '11111111-1111-4111-8111-111111111111', '33333333-3333-4333-8333-333333333303', '34444444-4444-4444-8444-444444444404', NULL, '66666666-6666-4666-8666-666666666607', NOW() - INTERVAL '1 day',  'FST-DS3002', 'booked', 'free'),
+-- Show 6: Cricket Final (6/6 sold out to demo capacity & waitlist)
+('44444444-4444-4444-8444-444444444411', '11111111-1111-4111-8111-111111111104', '33333333-3333-4333-8333-333333333306', '34444444-4444-4444-8444-444444444407', NULL, '66666666-6666-4666-8666-666666666610', NOW() - INTERVAL '3 days', 'FST-CF6001', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444412', '11111111-1111-4111-8111-111111111105', '33333333-3333-4333-8333-333333333306', '34444444-4444-4444-8444-444444444407', NULL, '66666666-6666-4666-8666-666666666610', NOW() - INTERVAL '3 days', 'FST-CF6002', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444413', '11111111-1111-4111-8111-111111111106', '33333333-3333-4333-8333-333333333306', '34444444-4444-4444-8444-444444444407', NULL, '66666666-6666-4666-8666-666666666610', NOW() - INTERVAL '3 days', 'FST-CF6003', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444414', '11111111-1111-4111-8111-111111111107', '33333333-3333-4333-8333-333333333306', '34444444-4444-4444-8444-444444444407', NULL, '66666666-6666-4666-8666-666666666610', NOW() - INTERVAL '3 days', 'FST-CF6004', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444415', '11111111-1111-4111-8111-111111111108', '33333333-3333-4333-8333-333333333306', '34444444-4444-4444-8444-444444444407', NULL, '66666666-6666-4666-8666-666666666610', NOW() - INTERVAL '3 days', 'FST-CF6005', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444416', '11111111-1111-4111-8111-111111111109', '33333333-3333-4333-8333-333333333306', '34444444-4444-4444-8444-444444444407', NULL, '66666666-6666-4666-8666-666666666610', NOW() - INTERVAL '3 days', 'FST-CF6006', 'booked', 'paid'),
+-- Show 7: Street Dance Cypher (happening)
+('44444444-4444-4444-8444-444444444417', '11111111-1111-4111-8111-111111111110', '33333333-3333-4333-8333-333333333307', '34444444-4444-4444-8444-444444444408', NULL, '66666666-6666-4666-8666-666666666611', NOW() - INTERVAL '2 days', 'FST-SD7001', 'checked_in', 'paid'),
+('44444444-4444-4444-8444-444444444418', '11111111-1111-4111-8111-111111111111', '33333333-3333-4333-8333-333333333307', '34444444-4444-4444-8444-444444444408', NULL, '66666666-6666-4666-8666-666666666611', NOW() - INTERVAL '2 days', 'FST-SD7002', 'booked', 'paid'),
+('44444444-4444-4444-8444-444444444419', '11111111-1111-4111-8111-111111111112', '33333333-3333-4333-8333-333333333307', '34444444-4444-4444-8444-444444444408', NULL, '66666666-6666-4666-8666-666666666611', NOW() - INTERVAL '2 days', 'FST-SD7003', 'booked', 'pending'),
+-- Show 8: Canvas & Clay Jam (wrapped)
+('44444444-4444-4444-8444-444444444420', '11111111-1111-4111-8111-111111111104', '33333333-3333-4333-8333-333333333308', '34444444-4444-4444-8444-444444444409', NULL, '66666666-6666-4666-8666-666666666612', NOW() - INTERVAL '14 days', 'FST-CC8001', 'checked_in', 'free'),
+('44444444-4444-4444-8444-444444444421', '11111111-1111-4111-8111-111111111105', '33333333-3333-4333-8333-333333333308', '34444444-4444-4444-8444-444444444409', NULL, '66666666-6666-4666-8666-666666666612', NOW() - INTERVAL '14 days', 'FST-CC8002', 'checked_in', 'free'),
+('44444444-4444-4444-8444-444444444422', '11111111-1111-4111-8111-111111111106', '33333333-3333-4333-8333-333333333308', '34444444-4444-4444-8444-444444444409', NULL, '66666666-6666-4666-8666-666666666612', NOW() - INTERVAL '13 days', 'FST-CC8003', 'checked_in', 'free'),
+('44444444-4444-4444-8444-444444444423', '11111111-1111-4111-8111-111111111107', '33333333-3333-4333-8333-333333333308', '34444444-4444-4444-8444-444444444409', NULL, '66666666-6666-4666-8666-666666666613', NOW() - INTERVAL '13 days', 'FST-CC8004', 'no_show',    'paid'),
+('44444444-4444-4444-8444-444444444424', '11111111-1111-4111-8111-111111111108', '33333333-3333-4333-8333-333333333308', '34444444-4444-4444-8444-444444444409', NULL, '66666666-6666-4666-8666-666666666612', NOW() - INTERVAL '12 days', 'FST-CC8005', 'checked_in', 'free'),
+('44444444-4444-4444-8444-444444444425', '11111111-1111-4111-8111-111111111112', '33333333-3333-4333-8333-333333333308', '34444444-4444-4444-8444-444444444409', NULL, '66666666-6666-4666-8666-666666666612', NOW() - INTERVAL '12 days', 'FST-CC8006', 'checked_in', 'free')
+ON CONFLICT (id) DO NOTHING;
+
+-- 14. BOOKING_ADDONS & REGISTRATION_ANSWERS
+INSERT INTO booking_addons (booking_id, addon_id, quantity, unit_price) VALUES
+('44444444-4444-4444-8444-444444444401', '77777777-7777-4777-8777-777777777701', 1, 299.00),
+('44444444-4444-4444-8444-444444444406', '77777777-7777-4777-8777-777777777703', 1, 120.00)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO registration_answers (booking_id, question_id, answer_text) VALUES
+('44444444-4444-4444-8444-444444444401', '88888888-8888-4888-8888-888888888801', 'L'),
+('44444444-4444-4444-8444-444444444401', '88888888-8888-4888-8888-888888888802', 'Yes'),
+('44444444-4444-4444-8444-444444444406', '88888888-8888-4888-8888-888888888803', 'ByteBuilders'),
+('44444444-4444-4444-8444-444444444406', '88888888-8888-4888-8888-888888888804', 'AI/ML'),
+('44444444-4444-4444-8444-444444444409', '88888888-8888-4888-8888-888888888805', 'Yes')
+ON CONFLICT DO NOTHING;
+
+-- 15. WAITLIST_ENTRIES (Show 6 Cricket Final is sold out 6/6)
+INSERT INTO waitlist_entries (member_id, show_id, ticket_type_id, wait_state) VALUES
+('11111111-1111-4111-8111-111111111110', '33333333-3333-4333-8333-333333333306', '66666666-6666-4666-8666-666666666610', 'waiting'),
+('11111111-1111-4111-8111-111111111111', '33333333-3333-4333-8333-333333333306', '66666666-6666-4666-8666-666666666610', 'waiting')
+ON CONFLICT DO NOTHING;
+
+-- 16. CHECKINS (Show 7 & Show 8)
+INSERT INTO checkins (booking_id, checkin_state, checked_by, checked_at) VALUES
+('44444444-4444-4444-8444-444444444417', 'in',  '11111111-1111-4111-8111-111111111102', NOW() - INTERVAL '2 hours'),
+('44444444-4444-4444-8444-444444444420', 'in',  '11111111-1111-4111-8111-111111111103', NOW() - INTERVAL '9 days'),
+('44444444-4444-4444-8444-444444444421', 'in',  '11111111-1111-4111-8111-111111111103', NOW() - INTERVAL '9 days'),
+('44444444-4444-4444-8444-444444444422', 'in',  '11111111-1111-4111-8111-111111111103', NOW() - INTERVAL '9 days'),
+('44444444-4444-4444-8444-444444444423', 'out', '11111111-1111-4111-8111-111111111103', NOW() - INTERVAL '9 days'),
+('44444444-4444-4444-8444-444444444424', 'in',  '11111111-1111-4111-8111-111111111103', NOW() - INTERVAL '9 days'),
+('44444444-4444-4444-8444-444444444425', 'in',  '11111111-1111-4111-8111-111111111103', NOW() - INTERVAL '9 days')
+ON CONFLICT (booking_id) DO NOTHING;
+
+-- 17. REFUNDS (1 partial refund example)
+INSERT INTO refunds (id, order_id, refund_amount, refund_kind, reason, processed_by) VALUES
+('abababab-abab-4bab-8bab-ababababab01', '99999999-9999-4999-8999-999999999904', 50.00, 'partial', 'Student discount applied post-checkout', '11111111-1111-4111-8111-111111111101')
+ON CONFLICT (id) DO NOTHING;
