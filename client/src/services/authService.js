@@ -17,6 +17,10 @@ export const authService = {
     const { data } = await api.get('/auth/whoami');
     return data.data;
   },
+  async devSwitch(role) {
+    const { data } = await api.post('/auth/dev-switch', { role });
+    return data.data;
+  },
   async forgot(email) {
     const { data } = await api.post('/auth/forgot', { email });
     return data.data;

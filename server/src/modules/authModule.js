@@ -203,4 +203,32 @@ router.get(
   })
 );
 
+// POST /api/auth/dev-switch — Quick role switcher for local UI testing (non-production)
+router.post(
+  '/dev-switch',
+  wrapAsync(async (req, res) => {
+    if (process.env.NODE_ENV === 'production') {
+      throw new ApiFail(403, 'Disabled in production');
+    }
+    const { role } = req.body;
+    if (!['admin', 'crew', 'guest'].includes(role)) {
+      throw new ApiFail(400, 'Role must be admin, crew, or guest');
+    }
+    const { rows } = await query(
+      `SELECT id, display_name, email, phone, college, stream, study_year, role, is_active
+       FROM members
+       WHERE role = $1 AND is_active = TRUE
+       ORDER BY created_at ASC
+       LIMIT 1`,
+      [role]
+    );
+    if (rows.length === 0) {
+      throw new ApiFail(404, `No seeded ${role} account found`);
+    }
+    const member = rows[0];
+    const token = signMemberToken(member);
+    res.json({ ok: true, data: { token, member } });
+  })
+);
+
 module.exports = router;

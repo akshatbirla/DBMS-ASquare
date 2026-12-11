@@ -24,17 +24,16 @@ A full-stack, PostgreSQL-backed **Campus Event Portal** with multi-tier ticketin
 
 ## Local Setup Instructions
 
-### 1. Run SQL Files on Your SECOND Supabase Project (`festora-db-2`)
-Execute these files in order in the Supabase SQL Editor (or `psql`):
-1. `database/schema.sql`
-2. `database/alter_examples.sql`
-3. `database/views.sql`
-4. `database/functions.sql`
-5. `database/triggers.sql`
-6. `database/seeds.sql`
+### 1. Start the Local PostgreSQL Database (Docker)
+Run this from the project root — it automatically creates `festora_db` and executes `schema.sql`, `alter_examples.sql`, `views.sql`, `functions.sql`, `triggers.sql`, and `seeds.sql` in order:
+```bash
+docker compose up -d
+```
+
+*(Or if using an existing local PostgreSQL instance, run the 6 SQL files in `database/` in order: `schema.sql` → `alter_examples.sql` → `views.sql` → `functions.sql` → `triggers.sql` → `seeds.sql`.)*
 
 ### 2. Configure Environment Variables
-- Copy `server/.env.example` to `server/.env` and set your `festora-db-2` `DATABASE_URL` and a fresh `JWT_SECRET`.
+- Copy `server/.env.example` to `server/.env` (pre-configured for `postgresql://festora:festora_local_pass@localhost:5433/festora_db`).
 - Copy `client/.env.example` to `client/.env` (`VITE_API_URL=http://localhost:5001/api`).
 
 ### 3. Install & Run

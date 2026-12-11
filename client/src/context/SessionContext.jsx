@@ -65,6 +65,46 @@ export function SessionProvider({ children }) {
     setUnreadAlerts(0);
   }, []);
 
+  const switchRole = useCallback(
+    async (role) => {
+      if (!role || role === 'public') {
+        localStorage.removeItem(TOKEN_KEY);
+        setMember(null);
+        setUnreadAlerts(0);
+        return null;
+      }
+      try {
+        const { token, member: nextMember } = await authService.devSwitch(role);
+        localStorage.setItem(TOKEN_KEY, token);
+        setMember(nextMember);
+        await refreshAlerts();
+        return nextMember;
+      } catch (_err) {
+        // Fallback so UI remains testable even if DB is still starting
+        const fallback = {
+          id:
+            role === 'admin'
+              ? '11111111-1111-4111-8111-111111111101'
+              : role === 'crew'
+                ? '11111111-1111-4111-8111-111111111102'
+                : '11111111-1111-4111-8111-111111111104',
+          display_name:
+            role === 'admin' ? 'Dev Mehta' : role === 'crew' ? 'Ananya Rao' : 'Kabir Singh',
+          email:
+            role === 'admin'
+              ? 'admin@festora.local'
+              : role === 'crew'
+                ? 'crew1@festora.local'
+                : 'guest1@festora.local',
+          role,
+        };
+        setMember(fallback);
+        return fallback;
+      }
+    },
+    [refreshAlerts]
+  );
+
   return (
     <SessionContext.Provider
       value={{
@@ -74,6 +114,7 @@ export function SessionProvider({ children }) {
         setMember,
         setSession,
         clearSession,
+        switchRole,
         refreshAlerts,
       }}
     >

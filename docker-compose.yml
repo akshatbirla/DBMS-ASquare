@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: festora-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: festora
+      POSTGRES_PASSWORD: festora_local_pass
+      POSTGRES_DB: festora_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - festora_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/alter_examples.sql:/docker-entrypoint-initdb.d/02-alter_examples.sql:ro
+      - ./database/views.sql:/docker-entrypoint-initdb.d/03-views.sql:ro
+      - ./database/functions.sql:/docker-entrypoint-initdb.d/04-functions.sql:ro
+      - ./database/triggers.sql:/docker-entrypoint-initdb.d/05-triggers.sql:ro
+      - ./database/seeds.sql:/docker-entrypoint-initdb.d/06-seeds.sql:ro
+
+volumes:
+  festora_pgdata:
