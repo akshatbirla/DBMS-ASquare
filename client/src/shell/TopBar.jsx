@@ -57,7 +57,7 @@ export default function TopBar({ showSearch = true }) {
     setSwitching(true);
     try {
       await switchRole(opt.id);
-      toast.success(`Switched to ${opt.label}`);
+      toast.success(`Switched to ${opt.label}`, { duration: 2000 });
       navigate(opt.path);
     } finally {
       setSwitching(false);

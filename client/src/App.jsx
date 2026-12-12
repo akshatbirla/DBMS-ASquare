@@ -11,6 +11,7 @@ export default function App() {
         <Toaster
           position="top-right"
           theme="dark"
+          duration={2200}
           toastOptions={{
             style: {
               background: '#171724',
