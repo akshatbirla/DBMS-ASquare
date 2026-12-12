@@ -3,7 +3,6 @@ import {
   Bell,
   CalendarDays,
   CheckSquare,
-  ChevronLeft,
   ChevronRight,
   Compass,
   Home,
@@ -52,30 +51,54 @@ const NAV_BY_ROLE = {
   ],
 };
 
+const SIDEBAR_STORAGE_KEY = 'festora_sidebar_expanded';
+
 export default function IconRail({ role }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleExpanded = () => {
+    setExpanded((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
   const items = NAV_BY_ROLE[role] || [];
   if (items.length === 0) return null;
 
   return (
     <aside
-      className={`hidden lg:flex flex-col shrink-0 bg-[#0B0B0F] border-r border-white/10 py-3 gap-1.5 sticky top-[105px] h-[calc(100vh-105px)] transition-all duration-200 ${
-        expanded ? 'w-56 px-3 items-stretch' : 'w-16 items-center'
+      className={`hidden lg:flex flex-col shrink-0 bg-[#0B0B0F] border-r border-white/10 py-3 px-3 gap-1.5 sticky top-[105px] h-[calc(100vh-105px)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] overflow-x-hidden ${
+        expanded ? 'w-[232px]' : 'w-[64px]'
       }`}
     >
-      <div className={`flex ${expanded ? 'justify-end' : 'justify-center'} mb-1`}>
+      <div className="flex items-center justify-end mb-1 pr-0.5">
         <button
           type="button"
-          onClick={() => setExpanded((prev) => !prev)}
+          onClick={toggleExpanded}
           title={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
           aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
-          className="w-9 h-9 rounded-xl bg-[#15151D] border border-white/10 hover:border-[#FFB020] text-[#9A97A3] hover:text-[#FFB020] flex items-center justify-center transition-colors"
+          className="w-9 h-9 rounded-xl bg-[#15151D] border border-white/10 hover:border-[#FFB020] text-[#9A97A3] hover:text-[#FFB020] flex items-center justify-center transition-colors duration-200 shrink-0"
         >
-          {expanded ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+          <ChevronRight
+            className={`w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              expanded ? 'rotate-180' : 'rotate-0'
+            }`}
+          />
         </button>
       </div>
 
-      <div className="flex-1 flex flex-col gap-1.5 overflow-y-auto overflow-x-visible">
+      <nav className="flex-1 flex flex-col gap-1.5 overflow-y-auto overflow-x-hidden">
         {items.map((item) => {
           const Icon = item.icon;
           return (
@@ -86,27 +109,29 @@ export default function IconRail({ role }) {
               title={!expanded ? item.label : undefined}
               aria-label={item.label}
               className={({ isActive }) =>
-                `group relative rounded-2xl flex items-center transition-colors shrink-0 ${
-                  expanded ? 'px-3.5 py-2.5 gap-3' : 'w-10 h-10 justify-center mx-auto'
-                } ${
+                `group relative h-10 rounded-2xl flex items-center overflow-hidden transition-colors duration-200 shrink-0 ${
                   isActive
-                    ? 'bg-[#FFB020] text-[#0B0B0F] font-bold'
+                    ? 'bg-[#FFB020] text-[#0B0B0F] font-bold shadow-sm'
                     : 'text-[#9A97A3] hover:text-[#F5F2EA] hover:bg-[#15151D]'
                 }`
               }
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              {expanded ? (
-                <span className="text-xs font-semibold truncate">{item.label}</span>
-              ) : (
-                <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 px-2.5 py-1 rounded-lg bg-[#1D1D28] border border-white/10 text-xs font-semibold text-[#F5F2EA] whitespace-nowrap shadow-deep z-40">
-                  {item.label}
-                </span>
-              )}
+              <span className="w-10 h-10 flex items-center justify-center shrink-0">
+                <Icon className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
+              </span>
+              <span
+                className={`text-xs font-semibold whitespace-nowrap overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  expanded
+                    ? 'opacity-100 translate-x-0 max-w-[160px] pr-3'
+                    : 'opacity-0 -translate-x-2 max-w-0 pr-0 pointer-events-none'
+                }`}
+              >
+                {item.label}
+              </span>
             </NavLink>
           );
         })}
-      </div>
+      </nav>
     </aside>
   );
 }
