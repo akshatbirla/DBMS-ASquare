@@ -6,6 +6,7 @@ import { BRAND_NAME } from '../config/brand';
 import { useSession } from '../hooks/useSession';
 import { roleDisplayName, roleHomePath } from '../utils/formatDay';
 import SearchPill from '../widgets/SearchPill';
+import FestoraLogo from '../widgets/FestoraLogo';
 
 const ROLE_SWITCH_OPTIONS = [
   { id: 'public', label: 'Public', path: '/' },
@@ -77,13 +78,8 @@ export default function TopBar({ showSearch = true }) {
       {/* Main Top Bar */}
       <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 shrink-0">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <span className="w-9 h-9 rounded-full bg-[#FFB020] text-[#0B0B0F] flex items-center justify-center font-display font-extrabold text-base">
-              <Sparkles className="w-4 h-4" />
-            </span>
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#F5F2EA] group-hover:text-[#FFB020] transition-colors uppercase">
-              {BRAND_NAME}
-            </span>
+          <Link to="/" className="flex items-center">
+            <FestoraLogo size="md" />
           </Link>
           <Link
             to="/explore"

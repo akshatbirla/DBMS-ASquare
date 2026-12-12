@@ -7,7 +7,7 @@
 -- Total Tables: 22
 -- ============================================================================
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- Note: gen_random_uuid() is built-in in PostgreSQL 13+ (no pgcrypto extension needed)
 
 -- 1. MEMBERS: Stores all portal users (Control Room=admin, Crew Lead=crew, Guest=guest)
 CREATE TABLE IF NOT EXISTS members (

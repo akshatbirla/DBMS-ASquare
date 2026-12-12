@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { formatGateTime, formatRupees, formatShowDay } from '../utils/formatDay';
 import { formatPassLabel } from '../utils/passCode';
 import StatusPill from './StatusPill';
+import CopyPassButton from './CopyPassButton';
 
 const FALLBACK_THUMB =
   'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=400&q=80';
@@ -53,9 +54,12 @@ export default function PassCard({ pass, onCancel }) {
       <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3 border-t sm:border-t-0 sm:border-l border-[#2A2A40] pt-4 sm:pt-0 sm:pl-5 shrink-0">
         <div className="text-left sm:text-right">
           <p className="text-[11px] uppercase tracking-wider text-[#9A9AB0]">Pass Code</p>
-          <div className="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-full bg-[#0B0B14] border border-[#FFB020]/40 text-[#FFB020] font-mono text-sm font-bold">
-            <Ticket className="w-3.5 h-3.5" />
-            <span>{formatPassLabel(pass.pass_code)}</span>
+          <div className="flex items-center gap-2 mt-1">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0B14] border border-[#FFB020]/40 text-[#FFB020] font-mono text-sm font-bold">
+              <Ticket className="w-3.5 h-3.5" />
+              <span>{formatPassLabel(pass.pass_code)}</span>
+            </div>
+            <CopyPassButton code={pass.pass_code} />
           </div>
         </div>
         {canCancel && onCancel && (
