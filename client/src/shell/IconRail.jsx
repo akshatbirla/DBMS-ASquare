@@ -78,7 +78,7 @@ export default function IconRail({ role }) {
 
   return (
     <aside
-      className={`hidden lg:flex flex-col shrink-0 bg-[#0B0B0F] border-r border-white/10 py-3 px-3 gap-1.5 sticky top-[105px] h-[calc(100vh-105px)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] overflow-x-hidden ${
+      className={`hidden lg:flex flex-col shrink-0 bg-[#0B0B0F] border-r border-white/10 py-3 px-3 gap-1.5 sticky top-16 h-[calc(100vh-64px)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] overflow-x-hidden ${
         expanded ? 'w-[232px]' : 'w-[64px]'
       }`}
     >
